@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 
 const navigation = [
@@ -7,18 +7,8 @@ const navigation = [
     ['Culture & Etiquette', '/starterbox/culture'], ['Food & Dining', '/starterbox/food'],
     ['Beauty & Shopping', '/starterbox/shopping'], ['Travel & Transit', '/starterbox/travel'],
   ] },
-  { to: '/board', label: 'Board', children: [
-    ['Ask Korea', '/board/ask-korea'], ['Local Tips & Reviews', '/board/local-tips'],
-    ['Travel Buddy', '/board/travel-buddy'], ['K-Lounge', '/board/k-lounge'],
-  ] },
-  { to: '/notice', label: 'Notice', children: [
-    ['Site Updates', '/notice/updates'], ['Events & Picks', '/notice/events'],
-  ] },
   { to: '/about', label: 'About', children: [
-    ['Our Story & Mission', '/about/story-mission'], ['Advertising & Affiliate Disclosure', '/about/disclosure'],
-  ] },
-  { to: '/help', label: 'Help', children: [
-    ['FAQ', '/help/faq'], ['Contact Us', '/help/contact'], ['Suggestions', '/help/suggestions'],
+    ['Our Story & Mission', '/about#story-mission'], ['Advertising & Affiliate Disclosure', '/about#disclosure'],
   ] },
 ];
 
@@ -50,16 +40,15 @@ function SiteHeader() {
         {navigation.map(({ to, label, children }) => (
           <div className="nav-group" key={to}>
             <NavLink to={to} className={({ isActive }) => (isActive ? 'active' : '')}>
-              {label}<ChevronDown className="nav-chevron" size={12} aria-hidden="true" />
+              {label}{children.length > 0 && <ChevronDown className="nav-chevron" size={12} aria-hidden="true" />}
             </NavLink>
-            <div className="nav-dropdown">
+            {children.length > 0 && <div className="nav-dropdown">
               {children.map(([childLabel, childTo]) => <Link key={childTo} to={childTo}>{childLabel}</Link>)}
-            </div>
+            </div>}
           </div>
         ))}
       </nav>
 
-      <Link className="login-button" to="/login">Log in <ArrowRight size={15} /></Link>
     </header>
   );
 }
@@ -80,7 +69,7 @@ function SiteFooter() {
     <footer className="site-footer">
       <time className="footer-time" dateTime={now.toISOString()}>SEOUL, KOREA · {koreaTime} KST</time>
       <Link className="footer-brand" to="/" aria-label="Unbox Korea home">UNBOX KOREA</Link>
-      <Link className="footer-privacy" to="/privacy">Privacy Policy</Link>
+      <div className="footer-links"><Link to="/about">About</Link><Link to="/starterbox">Guides</Link><Link to="/privacy">Privacy Policy</Link></div>
     </footer>
   );
 }

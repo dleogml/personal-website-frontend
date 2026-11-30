@@ -1,15 +1,15 @@
 # Unbox Korea
 
-A landing page for discovering and sharing Korean culture and stories.
+An English-language editorial guide to Korean culture, food, shopping, and public transportation.
 
 ## App structure
 
-- `src/App.jsx` maps browser URLs to page components with React Router.
-- `src/components/` contains shared navigation, layout, page intro, and login form components.
-- `src/pages/` contains the home, about, information, board, contact, login, privacy, and not-found pages.
-- `public/_redirects` preserves the previous `.html` URLs for the about and privacy pages.
+- `src/App.jsx` maps routes to the home page, starter guide index, four editorial guides, about page, privacy policy, and a useful not-found page.
+- `src/components/` contains shared navigation, layout, and page-introduction components.
+- `src/pages/` contains the editorial content and policy pages.
+- `public/ads.txt` identifies the site's authorized AdSense seller.
 
-The board, contact channel, and authentication are currently presentation-only and are not connected to a backend.
+Board, account, events, and contact-form features are not offered. Legacy board, notice, help, and login URLs are redirected to relevant published pages so they do not show placeholder screens.
 
 ## Getting started
 
@@ -21,5 +21,3 @@ pnpm dev
 ```
 
 Run `pnpm build` to create a production build.
-
-The login, board, and customer inquiry screens are UI previews and are not connected to authentication, posting, or a message service yet.
