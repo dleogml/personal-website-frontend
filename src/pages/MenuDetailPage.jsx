@@ -13,7 +13,7 @@ const guides = {
       ['Ask instead of guessing', 'A brief “Can I…?” or “Is this okay?” can prevent misunderstandings. If language is a barrier, show a translated phrase or point to the item you mean. A smile and patient pace help both sides communicate.'],
     ],
     checklist: ['Use a polite greeting when starting an interaction.', 'Watch local cues and adapt to the setting.', 'Ask before photographing people or entering private spaces.', 'Treat etiquette as context, not a test of whether someone is “Korean enough.”'],
-    sources: [{ label: 'Korea.net: Things Newcomers Need to Know to Live in Korea (English guide)', href: 'https://www.korea.net/koreanet/fileDownload?fileUrl=+FILE%2FPDF%2Fgeneral%2F201209_liveinkorea_en.pdf' }],
+    sources: [{ label: 'Korea.net: Overview of Korea', href: 'https://www.korea.net/AboutKorea/OverviewofKorea' }],
   },
   food: {
     title: 'Your first Korean restaurant meal: what to expect at the table',
@@ -76,3 +76,4 @@ export default function MenuDetailPage({ title }) {
     </article>
   );
 }
+

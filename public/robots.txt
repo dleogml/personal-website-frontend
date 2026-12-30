@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://personal-website-frontend-3c7.pages.dev/sitemap.xml
+

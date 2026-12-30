@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import usePageMeta from '../hooks/usePageMeta.js';
 
 export default function NotFoundPage() {
-  usePageMeta('Page Not Found', 'This Unbox Korea page could not be found.');
+  usePageMeta('Page Not Found', 'This Unbox Korea page could not be found.', { noIndex: true });
 
   return (
     <section className="page-width not-found">
@@ -13,3 +13,4 @@ export default function NotFoundPage() {
     </section>
   );
 }
+
